@@ -2,6 +2,14 @@
 
 A real-time AI desktop companion: microphone, speech-to-text, a streaming LLM, text-to-speech and a 3D character, written in Python and JavaScript with automated tests. She is modeled on Remielle Dan from *Zenless Zone Zero*. I'm building her step by step as a learning project, to understand how an AI app is put together. I design her and test every feature myself, and AI coding agents (Claude Code) write much of the code.
 
+<p align="center">
+  <img src=".github/readme/remielle-black.png" width="360" alt="Remielle standing in her black outfit with dark wings, full body, rendered by the app">
+  <img src=".github/readme/remielle-white.png" width="360" alt="Remielle standing in her white outfit with pale wings, full body, rendered by the app">
+</p>
+<p align="center"><sub>Her black and white outfits, rendered by the app.</sub></p>
+
+Built with Python, JavaScript, three.js and three-vrm, Electron, WebSockets, Claude Sonnet 5.5 through OpenRouter, and Fish Audio.
+
 The source code is private. It's a personal project I don't want others to run or reuse, and it's built around her persona, her memory of me and a 3D model whose license doesn't allow sharing. This repo has the architecture and [a few code samples](#code-samples), for viewing only (see the [LICENSE](LICENSE)).
 
 Made by Thinh Nguyen, a finance student at Rutgers (class of 2029). [About me](#about-me).
@@ -34,7 +42,7 @@ flowchart TB
 
 The Python backend and the 3D page talk over a local WebSocket: JSON messages for text and moods, and binary frames for her voice. Besides what I type, the page sends the mic button and the windows I pick to share. Screen pictures are taken in Python, and the page never sends them. The bridge is in the sample [`websocket_bridge.py`](samples/websocket_bridge.py).
 
-Her replies come from Claude Sonnet 5.5 through OpenRouter. Smaller jobs go to Claude Haiku: updating her memory, reading the mood of what I'm saying while I talk, and spotting game moments. Fish Audio does both her voice and her ears. The desktop window is Electron 44.
+Her replies come from Claude Sonnet 5.5 through OpenRouter. Smaller jobs go to Claude Haiku: updating her memory, reading the mood of what I'm saying while I talk, and spotting game moments. Fish Audio does both her voice and her ears. The desktop window is Electron 44. Her first words come about 2 s after I stop talking (about 4 s on the first turn), and with the persona cached a turn costs about $0.002 to $0.003.
 
 ## Code samples
 
